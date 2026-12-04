@@ -54,7 +54,7 @@
   }
 
   /* Cookie consent */
-  var KEY = 'nk-cookie-consent';
+  var KEY = 'nk-cookie-consent-v2';
   function getConsent() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function setConsent(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
   var banner = d.getElementById('cookie-banner');
@@ -73,14 +73,26 @@
       ph.hidden = true;
     });
   }
+  /* Google Analytics (Google tag GTM-TF2892XQ) loads only after "Accept all"; withdrawing removes its cookies */
+  function loadAnalytics() {
+    if (window.__nkGtm) return; window.__nkGtm = 1;
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); }; window.gtag('js', new Date());
+    var sc = d.createElement('script'); sc.async = true; sc.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TF2892XQ'; d.head.appendChild(sc);
+  }
+  function clearAnalytics() {
+    d.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim();
+      if (/^_ga/.test(n)) { d.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'; d.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=.' + location.hostname.replace(/^www\./, ''); }
+    });
+  }
   if (banner && !getConsent()) banner.hidden = false;
-  if (getConsent() === 'all') loadMaps();
+  if (getConsent() === 'all') { loadMaps(); loadAnalytics(); }
   d.querySelectorAll('[data-consent]').forEach(function (b) {
     b.addEventListener('click', function () {
       var v = b.getAttribute('data-consent');
       setConsent(v);
       if (banner) banner.hidden = true;
-      if (v === 'all') loadMaps();
+      if (v === 'all') { loadMaps(); loadAnalytics(); } else clearAnalytics();
     });
   });
   d.querySelectorAll('[data-cookie-settings]').forEach(function (b) {
