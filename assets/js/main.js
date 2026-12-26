@@ -12,7 +12,7 @@
     // Paste your exact social media profile links here; empty ones keep the default link.
     social: {
       facebook: 'https://www.facebook.com/nikko.homecare/',
-      instagram: '',
+      instagram: 'https://www.instagram.com/nikkohomecare/',
       x: '',
       tiktok: 'https://www.tiktok.com/@nikko.homecare'
     }
