@@ -11,7 +11,7 @@
     email: 'care@nikkohomecare.co.ke',
     // Paste your exact social media profile links here; empty ones keep the default link.
     social: {
-      facebook: '',
+      facebook: 'https://www.facebook.com/nikko.homecare/',
       instagram: '',
       x: '',
       tiktok: 'https://www.tiktok.com/@nikko.homecare'
