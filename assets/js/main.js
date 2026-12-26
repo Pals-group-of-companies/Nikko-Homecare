@@ -221,3 +221,21 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   update();
 })();
+
+/* Deep links to one service (services/#skilled-nursing): open its tab, expand it and bring it into view */
+(function () {
+  'use strict';
+  function openFromHash() {
+    var id = decodeURIComponent((location.hash || '').slice(1));
+    if (!id) return;
+    var item = document.getElementById(id);
+    if (!item || !item.matches('details.svc')) return;
+    var panel = item.closest('[role="tabpanel"]');
+    var tab = panel && document.querySelector('[role="tab"][aria-controls="' + panel.id + '"]');
+    if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click();
+    item.open = true;
+    requestAnimationFrame(function () { item.scrollIntoView({ block: 'start' }); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', openFromHash); else openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+})();

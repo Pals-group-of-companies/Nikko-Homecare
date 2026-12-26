@@ -19,7 +19,7 @@
     },
     {
       "source": "/elderly-care/",
-      "destination": "/services/",
+      "destination": "/services/#elderly-care",
       "permanent": true
     },
     {

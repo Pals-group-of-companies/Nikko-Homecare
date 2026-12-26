@@ -558,3 +558,7 @@ body.menu-open .cookie { display: none; }
 .map-card__marker { width: 52px; height: 52px; border-radius: 50% 50% 50% 6px; transform: rotate(-45deg); background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px rgba(14,16,51,0.25); }
 .map-card__marker svg { transform: rotate(45deg); }
 .map-card__placeholder p { margin: 0; max-width: 300px; font-size: 14px; line-height: 1.5; color: var(--ink); background: rgba(255,255,255,0.85); padding: 8px 12px; border-radius: 12px; }
+
+/* Headlines break evenly, and a linked service clears the fixed header */
+h1, h2 { text-wrap: balance; }
+details.svc { scroll-margin-top: 112px; }
